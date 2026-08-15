@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdoptFlip — Pet Coinflip Demo</title>
+<style>
+:root{--bg:#070912;--panel:#0f1320;--panel2:#151a29;--line:#262d41;--text:#f7f8fc;--muted:#8c96aa;--purple:#8b5cf6;--cyan:#27d9e8;--gold:#ffd35a;--green:#39e39b;--red:#ff6681}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#32205f 0,transparent 30%),radial-gradient(circle at 100% 5%,#064b56 0,transparent 27%),var(--bg)}
+.nav{height:70px;border-bottom:1px solid var(--line);background:#080b13e8;backdrop-filter:blur(14px);display:flex;align-items:center;padding:0 4vw;gap:30px;position:sticky;top:0;z-index:10}.logo{font-size:22px;font-weight:950}.logo i{font-style:normal;color:var(--cyan)}.links{display:flex;gap:22px;color:var(--muted);font-size:14px}.links a{color:inherit;text-decoration:none}.links .on{color:#fff}.balance{margin-left:auto;background:#111624;border:1px solid var(--line);padding:9px 13px;border-radius:12px;font-size:13px}.balance b{color:var(--gold)}
+.wrap{width:min(1200px,93vw);margin:auto;padding:34px 0 70px}.hero{text-align:center}.tag{display:inline-block;border:1px solid #38405a;background:#111625;padding:7px 12px;border-radius:99px;color:#bbc3d5;font-size:11px}.hero h1{font-size:45px;letter-spacing:-2px;margin:13px 0 8px}.hero p{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{background:linear-gradient(180deg,#111622,#0c1019);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 70px #0006}.main{padding:22px}.top{display:flex;justify-content:space-between;align-items:center}.top h2,.inv h2{font-size:17px;margin:0}.live{font-size:11px;color:var(--green);background:#103527;padding:7px 10px;border-radius:99px}
+.petstage{height:280px;display:grid;place-items:center;position:relative}.petcard{width:190px;padding:20px;text-align:center;background:#171c2c;border:1px solid #343b55;border-radius:20px;box-shadow:0 25px 55px #0007}.petemoji{font-size:74px;line-height:1}.petname{font-weight:900;margin-top:10px}.rarity{font-size:11px;color:var(--gold);margin-top:4px}.vs{position:absolute;bottom:8px;background:#0a0d15;border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-weight:900;font-size:12px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice button,.action{border:1px solid var(--line);background:#151a29;color:#fff;padding:13px;border-radius:12px;font-weight:850}.choice button.sel{border-color:var(--purple);background:#21193e;box-shadow:0 0 0 2px #8b5cf633 inset}.start{width:100%;margin-top:10px;border:0;background:linear-gradient(135deg,#8b5cf6,#6346df);padding:14px;border-radius:12px;color:#fff;font-weight:950}
+.selectedPet{margin-top:10px;padding:11px;background:#0a0e17;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted)}.selectedPet b{color:#fff}
+.inv{padding:20px}.invhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.count{font-size:11px;color:var(--muted)}.pets{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;max-height:430px;overflow:auto}.pet{background:#0c1018;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:.15s}.pet:hover,.pet.active{border-color:var(--purple);transform:translateY(-1px)}.pet .e{font-size:34px}.pet .n{font-size:12px;font-weight:800;margin-top:4px}.pet .r{font-size:10px;color:var(--gold);margin-top:3px}.deposit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.deposit button{padding:11px;border-radius:11px;border:1px solid var(--line);background:#151a29;color:#fff;font-weight:800}.deposit button:first-child{background:#102d25;color:#52e8ac}
+.hist{margin-top:18px;padding:20px}.hist h3{margin:0 0 10px;font-size:16px}.histrow{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:10px 4px;border-bottom:1px solid #1d2332;font-size:12px}.muted{color:var(--muted)}.win{color:var(--green)}.loss{color:var(--red)}.foot{text-align:center;color:#697286;font-size:10px;margin-top:22px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.links{display:none}.hero h1{font-size:36px}.pets{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="logo">Adopt<i>Flip</i></div><nav class="links"><a class="on" href="#">Coinflip</a><a href="#inventory">Inventar</a><a href="#history">Verlauf</a></nav><div class="balance">Demo-Pet-Wert: <b id="value">8,950</b></div></header>
+
+<main class="wrap">
+<section class="hero"><span class="tag">🐾 PET COINFLIP · DEMO INVENTORY</span><h1>Flip deine Pets</h1><p>Wähle ein Demo-Pet aus deinem Inventar und starte einen Coinflip.</p></section>
+
+<section class="grid">
+<div class="card main">
+<div class="top"><h2>Coinflip erstellen</h2><span class="live">● LIVE</span></div>
+<div class="petstage"><div class="petcard"><div class="petemoji" id="bigEmoji">🦄</div><div class="petname" id="bigName">Neon Unicorn</div><div class="rarity" id="bigRarity">Legendary · 2,500</div></div><div class="vs">VS · Demo-Gegner</div></div>
+<div class="choice"><button id="heads" onclick="choose('Heads')">🪙 Heads</button><button id="tails" onclick="choose('Tails')">🔵 Tails</button></div>
+<div class="selectedPet">Einsatz: <b id="stake">Neon Unicorn</b> · Wert <b id="stakeValue">2,500</b></div>
+<button class="start" onclick="flip()">COINFLIP STARTEN</button>
+<p style="font-size:10px;color:#687186;text-align:center;margin:10px 0 0">Nur Demo-Items. Keine Verbindung zu Roblox/Adopt Me und keine echten Trades.</p>
+</div>
+
+<aside class="card inv" id="inventory">
+<div class="invhead"><h2>🐾 Mein Inventar</h2><span class="count" id="count"></span></div>
+<div class="pets" id="pets"></div>
+<div class="deposit"><button onclick="deposit()">＋ Deposit Demo-Pet</button><button onclick="withdraw()">↗ Withdraw</button></div>
+</aside>
+</section>
+
+<section class="card hist" id="history"><h3>Letzte Flips</h3><div class="histrow muted"><div>Ergebnis</div><div>Pet</div><div>Auswahl</div><div>Resultat</div></div><div id="historyRows"></div></section>
+<div class="foot">AdoptFlip Demo · virtuelle Demo-Items · kein Echtgeld · keine Roblox-Authentifizierung</div>
+</main>
+
+<script>
+let pets=[
+{id:1,n:'Neon Unicorn',e:'🦄',r:'Legendary',v:2500},{id:2,n:'Frost Dragon',e:'🐉',r:'Legendary',v:4000},
+{id:3,n:'Kitsune',e:'🦊',r:'Legendary',v:900},{id:4,n:'Axolotl',e:'🦎',r:'Ultra-Rare',v:650},
+{id:5,n:'Turtle',e:'🐢',r:'Legendary',v:1800},{id:6,n:'Arctic Fox',e:'🦊',r:'Ultra-Rare',v:700}
+];
+let selected=pets[0], side='Heads', hist=[];
+function money(x){return x.toLocaleString('de-DE')}
+function choose(x){side=x;heads.classList.toggle('sel',x==='Heads');tails.classList.toggle('sel',x==='Tails')}
+function render(){
+count.textContent=pets.length+' Pets';
+petsEl=document.getElementById('pets'); petsEl.innerHTML=pets.map(p=>`<div class="pet ${p.id===selected.id?'active':''}" onclick="selectPet(${p.id})"><div class="e">${p.e}</div><div class="n">${p.n}</div><div class="r">${p.r} · ${money(p.v)}</div></div>`).join('');
+value.textContent=money(pets.reduce((a,p)=>a+p.v,0));
+}
+function selectPet(id){selected=pets.find(p=>p.id===id)||pets[0];bigEmoji.textContent=selected.e;bigName.textContent=selected.n;bigRarity.textContent=selected.r+' · '+money(selected.v);stake.textContent=selected.n;stakeValue.textContent=money(selected.v);render()}
+function deposit(){
+const pool=[{n:'Corgi',e:'🐶',r:'Rare',v:250},{n:'Bee',e:'🐝',r:'Ultra-Rare',v:450},{n:'Penguin',e:'🐧',r:'Ultra-Rare',v:500}];
+const p=pool[Math.floor(Math.random()*pool.length)]; pets.push({...p,id:Date.now()}); selectPet(pets[pets.length-1].id);
+alert('Demo-Pet eingezahlt: '+p.n);
+}
+function withdraw(){
+if(!selected)return; if(pets.length<=1)return alert('Mindestens ein Demo-Pet muss im Inventar bleiben.');
+const n=selected.n;pets=pets.filter(p=>p.id!==selected.id);selected=pets[0];selectPet(selected.id);alert('Demo-Pet ausgezahlt/entfernt: '+n);
+}
+function flip(){
+if(!selected)return;
+const st=selected;const result=Math.random()<.5?'Heads':'Tails';const won=result===side;
+if(won){pets.push({...st,id:Date.now()+1});}
+pets=pets.filter(p=>p.id!==st.id);
+if(pets.length===0){alert('Du hast dein letztes Demo-Pet gesetzt und verloren. Ein Starter-Pet wurde hinzugefügt.');pets.push({id:Date.now(),n:'Starter Dog',e:'🐶',r:'Common',v:100});}
+hist.unshift({result,pet:st.n,side,won});
+selected=pets[0];selectPet(selected.id);renderHistory();
+alert((won?'GEWONNEN! ':'VERLOREN! ')+result+' — '+st.n);
+}
+function renderHistory(){historyRows.innerHTML=hist.slice(0,8).map(x=>`<div class="histrow"><div>${x.result==='Heads'?'🪙':'🔵'} ${x.result}</div><div>${x.pet}</div><div>${x.side}</div><div class="${x.won?'win':'loss'}">${x.won?'WIN':'LOSS'}</div></div>`).join('')}
+choose('Heads');selectPet(1);
+</script>
+</body>
+</html>
